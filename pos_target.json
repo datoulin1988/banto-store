@@ -1,0 +1,10 @@
+{
+  "updated_at": "2026-12-15T04:56:00+08:00",
+  "mode": "wired_test",
+  "primary_url": "http://10.42.0.248:8088/client",
+  "wired_url": "http://10.42.0.248:8088/client",
+  "lan_url": "http://192.168.50.109:8088/client",
+  "duckdns_url": "http://liyuan181.duckdns.org:8088/client",
+  "wan_url": "http://36.237.134.66:8088/client",
+  "note": "目前POS機有線直連實測中，預設導向 10.42.0.248:8088/client；店內正式營運時可執行 sync_github_pages.py 一鍵切換為區網或外網網址。"
+}

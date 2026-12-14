@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>秝圓嘉義火雞肉飯 — 線上團購點餐入口</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Noto Sans TC", "Manrope", "Droid Sans Fallback", "Microsoft JhengHei", sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: #FAF6F1; color: #251916; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+  .shell { width: 100%; max-width: 520px; min-height: 100vh; background: #FAF6F1; border-left: 2px solid #D8C5BC; border-right: 2px solid #D8C5BC; display: flex; flex-direction: column; }
+  .top-banner { background: #972B0C; color: #FFFFFF; padding: 16px; border-bottom: 3px solid #B84323; }
+  .shop-title { font-size: 22px; font-weight: 800; line-height: 1.3; }
+  .shop-sub { font-size: 14px; color: #FFE5DF; margin-top: 4px; font-weight: 600; }
+  .main { padding: 18px 16px; flex: 1; }
+  .card { background: #FFFFFF; border: 2px solid #D8C5BC; border-radius: 12px; padding: 20px 16px; margin-bottom: 16px; }
+  .status-title { font-size: 20px; font-weight: 800; color: #972B0C; text-align: center; line-height: 1.4; }
+  .status-sub { font-size: 15px; font-weight: 700; color: #57534E; text-align: center; margin-top: 8px; line-height: 1.5; }
+  .progress-wrap { width: 100%; height: 10px; background: #F5ECE4; border-radius: 999px; overflow: hidden; margin: 16px 0 18px; border: 1px solid #D8C5BC; }
+  .progress-bar { width: 15%; height: 100%; background: #15803D; border-radius: 999px; transition: width 0.85s ease-out; }
+  .btn-primary-big {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; min-height: 74px; padding: 16px 18px;
+    background: #15803D; color: #FFFFFF; text-decoration: none;
+    font-size: 22px; font-weight: 900; border-radius: 12px;
+    border: 3px solid #14532D; text-align: center; line-height: 1.3;
+    box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+  }
+  .btn-primary-big:active { transform: scale(0.98); background: #166534; }
+  .fallback-hint { font-size: 15px; font-weight: 800; color: #972B0C; text-align: center; margin-top: 12px; line-height: 1.5; }
+  .target-box { margin-top: 14px; background: #FAF6F1; border: 1.5px dashed #B84323; border-radius: 8px; padding: 10px 12px; font-size: 13.5px; color: #57534E; word-break: break-all; text-align: center; font-weight: 700; }
+  .pills-title { font-size: 15px; font-weight: 800; color: #251916; margin-bottom: 10px; border-left: 5px solid #972B0C; padding-left: 8px; }
+  .pill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pill-btn {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 52px; padding: 10px 8px; border-radius: 10px;
+    background: #FFF7ED; border: 2px solid #D9822B; color: #7C2D12;
+    text-decoration: none; font-size: 15px; font-weight: 800; line-height: 1.3;
+  }
+  .pill-btn:active { background: #FFEDD5; }
+  .pill-call { background: #FEF2F2; border-color: #DC2626; color: #991B1B; }
+  .footer-note { text-align: center; font-size: 13px; color: #78716C; padding: 12px 16px 24px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top-banner">
+    <div class="shop-title">🍱 秝圓嘉義火雞肉飯 — 線上團購點餐</div>
+    <div class="shop-sub">台南市東區東門路三段 181/183 號 ｜ 本店電話：06-2682437</div>
+  </div>
+
+  <div class="main">
+    <div class="card">
+      <div class="status-title" id="statusTitle">正在自動為您轉頁至店內 POS 點餐系統...</div>
+      <div class="status-sub" id="statusSub">請稍候 1 秒鐘，系統即將為您開啟菜單</div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <a class="btn-primary-big" id="mainOrderBtn" href="http://10.42.0.248:8088/client">
+        🍱 點我立即開始點餐
+      </a>
+
+      <div class="fallback-hint">👆 若手機沒有自動跳轉，請直接點擊上方綠色大按鈕！</div>
+      <div class="target-box" id="targetBox">目標點餐網址：讀取中...</div>
+    </div>
+
+    <div class="card">
+      <div class="pills-title">備用連線入口（視您目前的網路環境點選）</div>
+      <div class="pill-grid">
+        <a class="pill-btn" id="btnLan" href="http://192.168.50.109:8088/client">🏠 店內 Wi-Fi 點餐</a>
+        <a class="pill-btn" id="btnWired" href="http://10.42.0.248:8088/client">🔌 有線直連點餐</a>
+        <a class="pill-btn" id="btnWan" href="http://liyuan181.duckdns.org:8088/client">🌐 外網 4G/5G 點餐</a>
+        <a class="pill-btn pill-call" href="tel:062682437">📞 電話訂購 06-2682437</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">一律現金交易（貨到收現）｜ 永久入口：datoulin1988.github.io/banto-store</div>
+</div>
+
+<script>
+(function () {
+  var fallbackTarget = "http://10.42.0.248:8088/client";
+  var params = new URLSearchParams(window.location.search || "");
+  var noRedirect = params.get("noredirect") === "1";
+  var modeOverride = (params.get("mode") || "").toLowerCase();
+
+  function appendQuery(baseUrl) {
+    var passthrough = new URLSearchParams();
+    params.forEach(function (v, k) {
+      if (k !== "noredirect" && k !== "mode") {
+        passthrough.set(k, v);
+      }
+    });
+    var qs = passthrough.toString();
+    if (!qs) return baseUrl;
+    return baseUrl + (baseUrl.indexOf("?") >= 0 ? "&" : "?") + qs;
+  }
+
+  function applyTargets(cfg) {
+    var primary = (cfg && cfg.primary_url) || fallbackTarget;
+    if (modeOverride === "lan" && cfg && cfg.lan_url) primary = cfg.lan_url;
+    else if (modeOverride === "wired" && cfg && cfg.wired_url) primary = cfg.wired_url;
+    else if (modeOverride === "wan" && cfg && (cfg.duckdns_url || cfg.wan_url)) primary = cfg.duckdns_url || cfg.wan_url;
+
+    var finalUrl = appendQuery(primary);
+    var mainBtn = document.getElementById("mainOrderBtn");
+    var targetBox = document.getElementById("targetBox");
+    mainBtn.href = finalUrl;
+    targetBox.textContent = "目前導向點餐網址：" + finalUrl;
+
+    if (cfg && cfg.lan_url) document.getElementById("btnLan").href = appendQuery(cfg.lan_url);
+    if (cfg && cfg.wired_url) document.getElementById("btnWired").href = appendQuery(cfg.wired_url);
+    if (cfg && (cfg.duckdns_url || cfg.wan_url)) {
+      document.getElementById("btnWan").href = appendQuery(cfg.duckdns_url || cfg.wan_url);
+    }
+
+    if (noRedirect) {
+      document.getElementById("statusTitle").textContent = "秝圓嘉義火雞肉飯 — 點餐入口已就緒";
+      document.getElementById("statusSub").textContent = "目前為手動確認模式（noredirect=1），請點擊下方綠色大按鈕開始點餐";
+      document.getElementById("progressBar").style.width = "100%";
+      return;
+    }
+
+    setTimeout(function () {
+      document.getElementById("progressBar").style.width = "100%";
+    }, 60);
+
+    setTimeout(function () {
+      window.location.href = finalUrl;
+    }, 900);
+  }
+
+  fetch("./pos_target.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .then(applyTargets)
+    .catch(function () {
+      applyTargets({ primary_url: fallbackTarget });
+    });
+})();
+</script>
+</body>
+</html>
