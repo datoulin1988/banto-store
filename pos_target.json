@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-15T08:36:35+08:00",
+  "updated_at": "2026-12-15T08:56:32+08:00",
   "mode": "wan_https_online",
-  "primary_url": "https://c0f32d09616397.app.lhr.life/client",
+  "primary_url": "https://df4fbe7c248ac4.app.lhr.life/client",
   "wired_url": "http://10.42.0.248:8088/client",
   "lan_url": "http://192.168.50.51:8088/client",
-  "duckdns_url": "https://c0f32d09616397.app.lhr.life/client",
-  "wan_url": "https://c0f32d09616397.app.lhr.life/client",
-  "note": "POS 真實對外連線與區網橋接在線中 (2026-12-15T08:36:35+08:00)：外網 HTTPS 與店內 Wi-Fi (192.168.50.51:8088) 雙通道直通 POS 真機"
+  "duckdns_url": "https://df4fbe7c248ac4.app.lhr.life/client",
+  "wan_url": "https://df4fbe7c248ac4.app.lhr.life/client",
+  "note": "POS 真實對外連線與區網橋接在線中 (2026-12-15T08:56:32+08:00)：外網 HTTPS 與店內 Wi-Fi (192.168.50.51:8088) 雙通道直通 POS 真機"
 }
