@@ -89,7 +89,7 @@
 
 <script>
 (function () {
-  var fallbackTarget = "http://10.42.0.248:8088/client";
+  var fallbackTarget = "http://192.168.50.51:8088/client";
   var params = new URLSearchParams(window.location.search || "");
   var noRedirect = params.get("noredirect") === "1";
   var modeOverride = (params.get("mode") || "").toLowerCase();
@@ -106,6 +106,57 @@
     return baseUrl + (baseUrl.indexOf("?") >= 0 ? "&" : "?") + qs;
   }
 
+  function fetchJson(url, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var timer = setTimeout(function () {
+        if (controller) controller.abort();
+        reject(new Error("timeout"));
+      }, timeoutMs);
+      fetch(url, { cache: "no-store", signal: controller ? controller.signal : undefined })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          clearTimeout(timer);
+          resolve(data);
+        })
+        .catch(function (err) {
+          clearTimeout(timer);
+          reject(err);
+        });
+    });
+  }
+
+  function decodeBase64Utf8(b64) {
+    var clean = String(b64 || "").replace(/\s/g, "");
+    if (typeof TextDecoder !== "undefined" && typeof Uint8Array.from === "function") {
+      var bytes = Uint8Array.from(atob(clean), function (c) { return c.charCodeAt(0); });
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+    return decodeURIComponent(escape(atob(clean)));
+  }
+
+  function fetchConfig() {
+    // GitHub Pages CDN 會快取 pos_target.json 約 10 分鐘，先透過 GitHub Contents API 取得最新設定，
+    // 失敗時才退回同源靜態檔（避免剛換隧道網址時手機仍被導向舊的失效網址）。
+    var apiUrl = "https://api.github.com/repos/datoulin1988/banto-store/contents/pos_target.json?ref=main&t=" + Date.now();
+    var localUrl = "./pos_target.json?t=" + Date.now();
+    return fetchJson(apiUrl, 4500)
+      .then(function (j) { return JSON.parse(decodeBase64Utf8(j.content)); })
+      .catch(function () { return fetchJson(localUrl, 4000); })
+      .catch(function () { return {}; });
+  }
+
+  function checkHealth(targetUrl, timeoutMs) {
+    if (!targetUrl) return Promise.resolve(false);
+    var base = targetUrl.replace(/\/client(\?.*)?$/, "");
+    return fetchJson(base + "/api/health?t=" + Date.now(), timeoutMs)
+      .then(function (j) { return !!(j && j.ok); })
+      .catch(function () { return false; });
+  }
+
   function applyTargets(cfg) {
     var primary = (cfg && cfg.primary_url) || fallbackTarget;
     if (modeOverride === "lan" && cfg && cfg.lan_url) primary = cfg.lan_url;
@@ -115,6 +166,9 @@
     var finalUrl = appendQuery(primary);
     var mainBtn = document.getElementById("mainOrderBtn");
     var targetBox = document.getElementById("targetBox");
+    var statusTitle = document.getElementById("statusTitle");
+    var statusSub = document.getElementById("statusSub");
+    var progressBar = document.getElementById("progressBar");
     mainBtn.href = finalUrl;
     targetBox.textContent = "目前導向點餐網址：" + finalUrl;
 
@@ -125,30 +179,29 @@
     }
 
     if (noRedirect) {
-      document.getElementById("statusTitle").textContent = "秝圓嘉義火雞肉飯 — 點餐入口已就緒";
-      document.getElementById("statusSub").textContent = "目前為手動確認模式（noredirect=1），請點擊下方綠色大按鈕開始點餐";
-      document.getElementById("progressBar").style.width = "100%";
+      statusTitle.textContent = "秝圓嘉義火雞肉飯 — 點餐入口已就緒";
+      statusSub.textContent = "目前為手動確認模式（noredirect=1），請點擊下方綠色大按鈕開始點餐";
+      progressBar.style.width = "100%";
       return;
     }
 
-    setTimeout(function () {
-      document.getElementById("progressBar").style.width = "100%";
-    }, 60);
-
-    setTimeout(function () {
-      window.location.href = finalUrl;
-    }, 900);
+    statusSub.textContent = "正在確認店內 POS 主機連線狀態...";
+    checkHealth(primary, 3500).then(function (ok) {
+      if (ok) {
+        progressBar.style.width = "100%";
+        setTimeout(function () { window.location.href = finalUrl; }, 250);
+        return;
+      }
+      statusTitle.textContent = "點餐主機暫時連線中斷，請稍後再試或改點下方備用入口";
+      statusSub.textContent = "若您正在店內 Wi-Fi，請點選「🏠 店內 Wi-Fi 點餐」；外網請稍後重新整理本頁";
+      progressBar.style.width = "100%";
+      progressBar.style.background = "#DC2626";
+      mainBtn.style.background = "#B91C1C";
+      mainBtn.style.borderColor = "#7F1D1D";
+    });
   }
 
-  fetch("./pos_target.json?t=" + Date.now(), { cache: "no-store" })
-    .then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.json();
-    })
-    .then(applyTargets)
-    .catch(function () {
-      applyTargets({ primary_url: fallbackTarget });
-    });
+  fetchConfig().then(applyTargets);
 })();
 </script>
 </body>
