@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-16T17:13:33+08:00",
+  "updated_at": "2026-12-16T17:14:40+08:00",
   "mode": "wan_https_online",
-  "primary_url": "https://8e7f9be8144373.app.lhr.life/client",
+  "primary_url": "https://toolkit-communications-posting-dirt.trycloudflare.com/client",
   "wired_url": "http://10.42.0.248:8088/client",
   "lan_url": "http://192.168.50.51:8088/client",
   "duckdns_url": "http://liyuan-bento.duckdns.org:8088/client",
-  "wan_url": "https://8e7f9be8144373.app.lhr.life/client",
-  "note": "POS 真實對外連線與區網橋接在線中 (2026-12-16T17:13:33+08:00)：外網 HTTPS 與店內 Wi-Fi (192.168.50.51:8088) 雙通道直通 POS 真機"
+  "wan_url": "https://toolkit-communications-posting-dirt.trycloudflare.com/client",
+  "note": "POS 真實對外連線與區網橋接在線中 (2026-12-16T17:14:40+08:00)：外網 HTTPS 與店內 Wi-Fi (192.168.50.51:8088) 雙通道直通 POS 真機"
 }
