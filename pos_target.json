@@ -1,10 +1,10 @@
 {
-  "mode": "lan_wifi",
-  "primary_url": "http://192.168.50.109:8088/client",
+  "updated_at": "2026-12-23T10:45:27+08:00",
+  "mode": "wan_https_online",
+  "primary_url": "https://api.trycloudflare.com/client",
   "wired_url": "http://10.42.0.248:8088/client",
-  "lan_url": "http://192.168.50.109:8088/client",
+  "lan_url": "http://192.168.50.51:8088/client",
   "duckdns_url": "http://liyuan-bento.duckdns.org:8088/client",
-  "wan_url": "http://36.237.143.79:8088/client",
-  "updated_at": "2026-12-22T09:25:49+08:00",
-  "note": "由 sync_github_pages.py 於 2026-12-22T09:25:49+08:00 自動更新"
+  "wan_url": "https://api.trycloudflare.com/client",
+  "note": "POS 真實對外連線與區網橋接在線中 (2026-12-23T10:45:27+08:00)：外網 HTTPS 與店內 Wi-Fi (192.168.50.51:8088) 雙通道直通 POS 真機"
 }
