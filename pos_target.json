@@ -1,5 +1,14 @@
 {
-  "target_url": "https:\/\/api.trycloudflare.com\/client",
-  "updated_at": "2026-12-24 17:05:49",
-  "source": "pos-self-cloudflared"
+  "updated_at": "2026-12-24T19:17:21+08:00",
+  "mode": "wan_https_online",
+  "source": "dual-active-pos-primary",
+  "primary_url": "https://yearly-slide-those-winning.trycloudflare.com/client",
+  "wan_url": "https://yearly-slide-those-winning.trycloudflare.com/client",
+  "target_url": "https://yearly-slide-those-winning.trycloudflare.com/client",
+  "laptop_wan_url": "https://omaha-enquiry-streets-satisfactory.trycloudflare.com/client",
+  "wired_url": "http://10.42.0.248:8088/client",
+  "lan_url": "http://192.168.50.51:8088/client",
+  "duckdns_url": "http://liyuan-bento.duckdns.org:8088/client",
+  "note": "POS 單機為主＋筆電熱備援雙活在線 (店內 Wi-Fi: 192.168.50.51:8088)",
+  "pos_wan_url": "https://yearly-slide-those-winning.trycloudflare.com/client"
 }
