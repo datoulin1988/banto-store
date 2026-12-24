@@ -69,8 +69,8 @@
       <div class="pills-title">備用連線入口（視您目前的網路環境點選）</div>
       <div class="pill-grid">
         <a class="pill-btn" id="btnLan" href="http://192.168.50.109:8088/client">🏠 店內 Wi-Fi 點餐</a>
-        <a class="pill-btn" id="btnWired" href="http://10.42.0.248:8088/client">🔌 有線直連點餐</a>
-        <a class="pill-btn" id="btnWan" href="http://liyuan181.duckdns.org:8088/client">🌐 外網 4G/5G 點餐</a>
+        <a class="pill-btn" id="btnLaptopLan" href="http://192.168.50.51:8088/client">💻 筆電區網橋接</a>
+        <a class="pill-btn" id="btnWan" href="http://liyuan-bento.duckdns.org:8088/client">🌐 備援外網線路</a>
         <a class="pill-btn pill-call" href="tel:062682437">📞 電話訂購 06-2682437</a>
       </div>
     </div>
@@ -149,19 +149,69 @@
       .catch(function () { return {}; });
   }
 
+  function isValidExternalHttpsUrl(u) {
+    if (!u || typeof u !== "string") return false;
+    var low = u.trim().toLowerCase();
+    if (low.indexOf("https://") !== 0) return false;
+    if (low.indexOf("https://api.trycloudflare.com") === 0 || low.indexOf("https://api.") === 0) return false;
+    return true;
+  }
+
+  function collectHttpsCandidates(cfg) {
+    var raw = [
+      cfg && cfg.primary_url,
+      cfg && cfg.pos_wan_url,
+      cfg && cfg.laptop_wan_url,
+      cfg && cfg.wan_url,
+      cfg && cfg.target_url
+    ];
+    var out = [];
+    var seen = {};
+    for (var i = 0; i < raw.length; i++) {
+      var u = (raw[i] || "").trim();
+      if (!isValidExternalHttpsUrl(u)) continue;
+      if (seen[u]) continue;
+      seen[u] = true;
+      out.push(u);
+    }
+    return out;
+  }
+
   function checkHealth(targetUrl, timeoutMs) {
     if (!targetUrl) return Promise.resolve(false);
+    // HTTPS 頁面內不可用 fetch() 探測 http:// (Mixed Content)，僅對 https:// 候選隧道執行健康檢查
+    if (window.location.protocol === "https:" && targetUrl.indexOf("http://") === 0) {
+      return Promise.resolve(false);
+    }
     var base = targetUrl.replace(/\/client(\?.*)?$/, "");
     return fetchJson(base + "/api/health?t=" + Date.now(), timeoutMs)
       .then(function (j) { return !!(j && j.ok); })
       .catch(function () { return false; });
   }
 
+  function findHealthyTunnel(candidates, timeoutMs) {
+    if (!candidates || candidates.length === 0) return Promise.resolve("");
+    var idx = 0;
+    function next() {
+      if (idx >= candidates.length) return Promise.resolve("");
+      var cand = candidates[idx++];
+      return checkHealth(cand, timeoutMs).then(function (ok) {
+        if (ok) return cand;
+        return next();
+      });
+    }
+    return next();
+  }
+
   function applyTargets(cfg) {
-    var primary = (cfg && cfg.primary_url) || fallbackTarget;
+    var candidates = collectHttpsCandidates(cfg);
+    var defaultLan = (cfg && cfg.lan_url) || "http://192.168.50.109:8088/client";
+    var primary = candidates.length > 0 ? candidates[0] : (cfg && cfg.primary_url) || fallbackTarget;
     if (modeOverride === "lan" && cfg && cfg.lan_url) primary = cfg.lan_url;
     else if (modeOverride === "wired" && cfg && cfg.wired_url) primary = cfg.wired_url;
-    else if (modeOverride === "wan" && cfg && (cfg.duckdns_url || cfg.wan_url)) primary = cfg.duckdns_url || cfg.wan_url;
+    else if (modeOverride === "wan" && candidates.length > 0) primary = candidates[0];
+    else if (modeOverride === "laptop" && cfg && cfg.laptop_wan_url) primary = cfg.laptop_wan_url;
+    else if (modeOverride === "pos" && cfg && cfg.pos_wan_url) primary = cfg.pos_wan_url;
 
     var finalUrl = appendQuery(primary);
     var mainBtn = document.getElementById("mainOrderBtn");
@@ -172,10 +222,15 @@
     mainBtn.href = finalUrl;
     targetBox.textContent = "目前導向點餐網址：" + finalUrl;
 
-    if (cfg && cfg.lan_url) document.getElementById("btnLan").href = appendQuery(cfg.lan_url);
-    if (cfg && cfg.wired_url) document.getElementById("btnWired").href = appendQuery(cfg.wired_url);
-    if (cfg && (cfg.duckdns_url || cfg.wan_url)) {
-      document.getElementById("btnWan").href = appendQuery(cfg.duckdns_url || cfg.wan_url);
+    var btnLan = document.getElementById("btnLan");
+    var btnLaptopLan = document.getElementById("btnLaptopLan");
+    var btnWan = document.getElementById("btnWan");
+    if (btnLan) btnLan.href = appendQuery("http://192.168.50.109:8088/client");
+    if (btnLaptopLan && cfg && cfg.lan_url) btnLaptopLan.href = appendQuery(cfg.lan_url);
+    else if (btnLaptopLan) btnLaptopLan.href = appendQuery("http://192.168.50.51:8088/client");
+    if (btnWan) {
+      var backupWan = (candidates.length > 1 ? candidates[1] : (candidates[0] || (cfg && cfg.duckdns_url) || "http://liyuan-bento.duckdns.org:8088/client"));
+      btnWan.href = appendQuery(backupWan);
     }
 
     if (noRedirect) {
@@ -185,14 +240,26 @@
       return;
     }
 
-    statusSub.textContent = "正在確認店內 POS 主機連線狀態...";
-    checkHealth(primary, 3500).then(function (ok) {
-      if (ok) {
+    var probeList = [];
+    if (isValidExternalHttpsUrl(primary)) probeList.push(primary);
+    for (var i = 0; i < candidates.length; i++) {
+      if (probeList.indexOf(candidates[i]) < 0) probeList.push(candidates[i]);
+    }
+
+    statusSub.textContent = "正在自動偵測最佳連線線路（POS 單機／筆電備援）...";
+    findHealthyTunnel(probeList, 3000).then(function (healthyUrl) {
+      if (healthyUrl) {
+        var chosen = appendQuery(healthyUrl);
+        mainBtn.href = chosen;
+        targetBox.textContent = "已鎖定在線點餐網址：" + chosen;
+        statusTitle.textContent = "連線成功！正在為您開啟點餐畫面...";
+        statusSub.textContent = healthyUrl === primary ? "主線路健康就緒" : "主線路繁忙，已自動切換至備援在線線路";
         progressBar.style.width = "100%";
-        setTimeout(function () { window.location.href = finalUrl; }, 250);
+        setTimeout(function () { window.location.href = chosen; }, 200);
         return;
       }
-      statusTitle.textContent = "點餐主機暫時連線中斷，請稍後再試或改點下方備用入口";
+      mainBtn.href = appendQuery(defaultLan);
+      statusTitle.textContent = "外網隧道暫時連線中斷，請稍後再試或改點下方備用入口";
       statusSub.textContent = "若您正在店內 Wi-Fi，請點選「🏠 店內 Wi-Fi 點餐」；外網請稍後重新整理本頁";
       progressBar.style.width = "100%";
       progressBar.style.background = "#DC2626";
