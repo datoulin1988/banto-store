@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-24T19:18:23+08:00",
+  "updated_at": "2026-12-24T19:18:26+08:00",
   "mode": "wan_https_online",
-  "source": "pos-self-cloudflared",
-  "primary_url": "https:\/\/std-edge-suggest-interactions.trycloudflare.com\/client",
-  "wan_url": "https:\/\/std-edge-suggest-interactions.trycloudflare.com\/client",
-  "pos_wan_url": "https:\/\/std-edge-suggest-interactions.trycloudflare.com\/client",
-  "laptop_wan_url": "https:\/\/omaha-enquiry-streets-satisfactory.trycloudflare.com\/client",
-  "target_url": "https:\/\/std-edge-suggest-interactions.trycloudflare.com\/client",
-  "lan_url": "http:\/\/192.168.50.109:8088\/client",
-  "wired_url": "http:\/\/10.42.0.248:8088\/client",
-  "duckdns_url": "http:\/\/liyuan-bento.duckdns.org:8088\/client",
-  "note": "POS 單機內建 Cloudflare HTTPS 隧道直連在線"
+  "source": "laptop-backup-active",
+  "primary_url": "https://omaha-enquiry-streets-satisfactory.trycloudflare.com/client",
+  "wan_url": "https://omaha-enquiry-streets-satisfactory.trycloudflare.com/client",
+  "target_url": "https://omaha-enquiry-streets-satisfactory.trycloudflare.com/client",
+  "laptop_wan_url": "https://omaha-enquiry-streets-satisfactory.trycloudflare.com/client",
+  "wired_url": "http://10.42.0.248:8088/client",
+  "lan_url": "http://192.168.50.51:8088/client",
+  "duckdns_url": "http://liyuan-bento.duckdns.org:8088/client",
+  "note": "筆電熱備援隧道自動接管在線 (店內 Wi-Fi: 192.168.50.51:8088)",
+  "pos_wan_url": "https://std-edge-suggest-interactions.trycloudflare.com/client"
 }
