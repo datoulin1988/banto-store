@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-29T08:48:43+08:00",
+  "updated_at": "2026-12-29T09:08:55+08:00",
   "mode": "wan_https_online",
   "source": "dual-active-pos-primary",
   "primary_url": "https://trackbacks-publisher-mae-temporal.trycloudflare.com/client",
   "wan_url": "https://trackbacks-publisher-mae-temporal.trycloudflare.com/client",
   "target_url": "https://trackbacks-publisher-mae-temporal.trycloudflare.com/client",
-  "laptop_wan_url": "https://69a4c18fcba935.app.lhr.life/client",
+  "laptop_wan_url": "https://35ff60431748b3.app.lhr.life/client",
   "wired_url": "http://10.42.0.248:8088/client",
   "lan_url": "http://192.168.50.51:8088/client",
   "duckdns_url": "http://liyuan-bento.duckdns.org:8088/client",
