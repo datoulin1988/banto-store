@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T07:53:11+08:00",
+  "updated_at": "2026-12-31T07:54:18+08:00",
   "mode": "wan_https_online",
   "source": "laptop-backup-active",
   "primary_url": "https://f603c7b5df84c7.app.lhr.life/client",
@@ -10,5 +10,5 @@
   "lan_url": "http://192.168.50.51:8088/client",
   "duckdns_url": "http://liyuan-bento.duckdns.org:8088/client",
   "note": "筆電熱備援隧道自動接管在線 (店內 Wi-Fi: 192.168.50.51:8088)",
-  "pos_wan_url": "https://jun-sheep-acrobat-edmonton.trycloudflare.com/client"
+  "pos_wan_url": "https://config-reduction-prostores-numbers.trycloudflare.com/client"
 }
