@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-29T16:21:33+08:00",
+  "updated_at": "2026-12-30T17:15:44+08:00",
   "mode": "wan_https_online",
-  "source": "dual-active-pos-primary",
-  "primary_url": "https://trackbacks-publisher-mae-temporal.trycloudflare.com/client",
-  "wan_url": "https://trackbacks-publisher-mae-temporal.trycloudflare.com/client",
-  "target_url": "https://trackbacks-publisher-mae-temporal.trycloudflare.com/client",
-  "laptop_wan_url": "https://activities-ours-barry-judge.trycloudflare.com/client",
+  "source": "laptop-backup-active",
+  "primary_url": "https://1d90c9c4152927.app.lhr.life/client",
+  "wan_url": "https://1d90c9c4152927.app.lhr.life/client",
+  "target_url": "https://1d90c9c4152927.app.lhr.life/client",
+  "laptop_wan_url": "https://1d90c9c4152927.app.lhr.life/client",
   "wired_url": "http://10.42.0.248:8088/client",
   "lan_url": "http://192.168.50.51:8088/client",
   "duckdns_url": "http://liyuan-bento.duckdns.org:8088/client",
-  "note": "POS 單機為主＋筆電熱備援雙活在線 (店內 Wi-Fi: 192.168.50.51:8088)",
-  "pos_wan_url": "https://trackbacks-publisher-mae-temporal.trycloudflare.com/client"
+  "note": "筆電熱備援隧道自動接管在線 (店內 Wi-Fi: 192.168.50.51:8088)",
+  "pos_wan_url": "https://policies-increasingly-hobby-signatures.trycloudflare.com/client"
 }
