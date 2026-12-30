@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T17:22:23+08:00",
+  "updated_at": "2026-12-30T17:23:36+08:00",
   "mode": "wan_https_online",
   "source": "laptop-backup-active",
   "primary_url": "https://1d90c9c4152927.app.lhr.life/client",
@@ -10,5 +10,5 @@
   "lan_url": "http://192.168.50.51:8088/client",
   "duckdns_url": "http://liyuan-bento.duckdns.org:8088/client",
   "note": "筆電熱備援隧道自動接管在線 (店內 Wi-Fi: 192.168.50.51:8088)",
-  "pos_wan_url": "https://benefits-sender-doctor-faculty.trycloudflare.com/client"
+  "pos_wan_url": "https://urw-creativity-random-infectious.trycloudflare.com/client"
 }
