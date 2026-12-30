@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-30T18:42:15+08:00",
+  "updated_at": "2026-12-30T18:51:02+08:00",
   "mode": "wan_https_online",
   "source": "dual-active-pos-primary",
   "primary_url": "https://ate-restore-dover-trailer.trycloudflare.com/client",
   "wan_url": "https://ate-restore-dover-trailer.trycloudflare.com/client",
   "target_url": "https://ate-restore-dover-trailer.trycloudflare.com/client",
-  "laptop_wan_url": "https://80436dfafd537f.app.lhr.life/client",
+  "laptop_wan_url": "https://67cc04c793ff9d.app.lhr.life/client",
   "wired_url": "http://10.42.0.248:8088/client",
   "lan_url": "http://192.168.50.51:8088/client",
   "duckdns_url": "http://liyuan-bento.duckdns.org:8088/client",
